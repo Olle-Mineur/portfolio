@@ -1,0 +1,14 @@
+{
+  "name": "ollemineur-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cv": "cd ../cv && latexmk -pdf -interaction=nonstopmode CV_Engelska.tex CV_Svenska.tex && cp CV_Engelska.pdf ../site/public/cv.pdf && cp CV_Svenska.pdf ../site/public/cv-sv.pdf"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}
