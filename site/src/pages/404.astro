@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+const path = Astro.url.pathname;
+---
+
+<Base title="404 · Olle Mineur" description="Page not found.">
+  <p class="small"><a href="/">← Olle Mineur</a></p>
+  <h1>404: page not found</h1>
+
+  <p>Looked everywhere in the homelab, but couldn't find the page you asked for.</p>
+
+  <pre class="terminal"><span class="prompt">olle@homelab:~$</span> find / -name "<span id="missing-path">{path}</span>"
+<span class="err">0 results</span></pre>
+
+  <p>Try one of these instead:</p>
+
+  <ul>
+    <li><a href="/">Front page</a></li>
+    <li><a href="/about">About me</a></li>
+    <li><a href="/experience">Full history</a></li>
+    <li><a href="/cv.pdf">CV (English)</a> · <a href="/cv-sv.pdf">CV (svenska)</a></li>
+  </ul>
+
+  <script is:inline>
+    // Static 404 pages are built once, so show the path the visitor actually asked for
+    document.getElementById("missing-path").textContent = location.pathname;
+  </script>
+</Base>

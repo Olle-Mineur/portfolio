@@ -1,0 +1,59 @@
+name: Build CV and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 1. Compile both LaTeX CVs to PDF
+      - name: Compile CVs
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            CV_Engelska.tex
+            CV_Svenska.tex
+          working_directory: cv
+
+      # 2. Keep the PDFs as a downloadable artifact on the workflow run
+      - name: Upload CV PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: |
+            cv/CV_Engelska.pdf
+            cv/CV_Svenska.pdf
+
+      # 3. Put the PDFs on the website at /cv.pdf and /cv-sv.pdf
+      - name: Copy CVs into site
+        run: |
+          cp cv/CV_Engelska.pdf site/public/cv.pdf
+          cp cv/CV_Svenska.pdf site/public/cv-sv.pdf
+
+      # 4. Build the Astro site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      # 5. Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site/dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main

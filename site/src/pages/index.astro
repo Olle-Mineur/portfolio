@@ -1,0 +1,78 @@
+---
+import fs from "node:fs";
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { intro, links, now, experience } from "../data/site";
+
+// Shows public/banner.jpg at the top if the file exists
+const hasBanner = fs.existsSync("public/banner.jpg");
+
+const entries = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const projects = await Promise.all(
+  entries.map(async (p) => ({ ...p, Content: (await render(p)).Content })),
+);
+---
+
+<Base>
+  <header>
+    {hasBanner && <img class="banner" src="/banner.jpg" alt="" width="1600" height="400" />}
+    <h1>Olle Mineur</h1>
+    <p>{intro}</p>
+    <p class="small">
+      {links.map((l, i) => (
+        <>
+          {i > 0 && <span class="muted"> · </span>}
+          <a href={l.href} data-e={l.obfuscated}>{l.label}</a>
+        </>
+      ))}
+    </p>
+  </header>
+
+  <script>
+    // Decode on interaction only, so scrapers that read the static HTML never see the address
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-e]")) {
+      const reveal = () => (a.href = "mailto:" + [...a.dataset.e!].reverse().join(""));
+      a.addEventListener("mouseenter", reveal, { once: true });
+      a.addEventListener("focus", reveal, { once: true });
+      a.addEventListener("touchstart", reveal, { once: true, passive: true });
+    }
+  </script>
+
+  <section>
+    <h2>Now</h2>
+    <ul>
+      {now.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <ul class="plain">
+      {experience.map((e) => (
+        <li class="row">
+          <span>{e.role}, <span class="muted">{e.org}</span></span>
+          <span class="when">{e.when}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="small muted">See my <a href="/experience">full history</a>, including older jobs and student organizations, or the <a href="/cv.pdf">CV</a>.</p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    {projects.map(({ data, Content }) => {
+      return (
+        <article class="project">
+          <div class="row">
+            <h3>{data.link ? <a href={data.link}>{data.title}</a> : data.title}</h3>
+            <span class="when">{data.year}</span>
+          </div>
+          <Content />
+          {data.tech.length > 0 && <p class="small muted">{data.tech.join(" · ")}</p>}
+        </article>
+      );
+    })}
+  </section>
+</Base>

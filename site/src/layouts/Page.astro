@@ -1,0 +1,12 @@
+---
+// Layout for Markdown pages (e.g. src/pages/about.md)
+import Base from "./Base.astro";
+const { frontmatter } = Astro.props;
+---
+
+<Base title={`${frontmatter.title} · Olle Mineur`} description={frontmatter.description}>
+  <p class="small"><a href="/">← Olle Mineur</a></p>
+  {frontmatter.photo && <img class="avatar" src={frontmatter.photo} alt="Olle Mineur" width="120" height="120" />}
+  <h1>{frontmatter.title}</h1>
+  <slot />
+</Base>
