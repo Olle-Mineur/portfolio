@@ -48,7 +48,7 @@ At the end of high school I was asked to make a website for the local guest harb
 ### Senior Webmaster, VilleValla Pub
 *Apr 2025 - now*
 
-Lead the web team with the final say on technical decisions, book our meetings and plan team building. Develop [villevallapub.se](https://villevallapub.se/) and its staff tools for shift booking, events, benefits and admin, fix server issues, and set up a Claude Code organization for the team. React and Ruby on Rails.
+Lead the web team with the final say on technical decisions, book our meetings and plan team building. Develop [villevallapub.se](https://villevallapub.se/) and its staff tools for shift booking, events, benefits and admin, fix server issues, and set up a secure ruleset and skills for anyone on the team who wants to use AI. Using AI is optional. We focus on everyone being able to program in their own way. React and Ruby on Rails.
 
 ### Web Developer, Kårservice (MF Kårhouse)
 *Apr 2025 - now*
