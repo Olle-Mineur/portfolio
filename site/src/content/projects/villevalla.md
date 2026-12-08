@@ -5,4 +5,4 @@ link: https://villevallapub.se/
 tech: [React, Ruby on Rails]
 order: 3
 ---
-Website and internal staff tools for VilleValla Pub: shift booking, events, benefits and admin panels.
+Website and internal staff tools for VilleValla Pub. Staff use it to book shifts and sign up for events.

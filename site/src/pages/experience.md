@@ -11,7 +11,7 @@ Everything I've done so far, newest first. For the short version, see my [CV](/c
 ### Student Assistant, Trafikverket
 *Jan 2025 - now · Linköping*
 
-Part of the innovation lab, which provides servers and infrastructure for proofs of concept across the agency. Since 2026 I run the lab's 3-node Proxmox cluster with QNAP storage and backups: I replaced a legacy Hyper-V host, migrated SQL Server from Windows to Linux and am setting up high availability. I also built a generator that documents the network and virtualization setup in Docmost from Proxmox, UniFi and SNMP data, and Grafana dashboards with alerts to Mattermost. In spring 2025 I built the lab's inventory and booking system in Angular and .NET.
+Part of the innovation lab, which provides servers and infrastructure for proofs of concept across the agency. Since 2026 I run the lab's 3-node Proxmox cluster with QNAP storage and backups. I replaced a legacy Hyper-V host, migrated SQL Server from Windows to Linux and am setting up high availability. I also built a generator that documents the network and virtualization setup in Docmost from Proxmox, UniFi and SNMP data, and Grafana dashboards with alerts to Mattermost. In spring 2025 I built the lab's inventory and booking system in Angular and .NET.
 
 ### Summer Intern, Developer, Ericsson
 *Jun 2026 - Aug 2026 · Linköping*
